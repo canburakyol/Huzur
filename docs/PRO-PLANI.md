@@ -38,13 +38,14 @@ Tam kaldırma ölçütü: aylık Pro geliri aylık AdMob gelirini geçtiğinde y
 
 ## Pro'ya eklenecekler (mevcut koda dayanıyor)
 
-Ücretsiz kalacaklar: vakitler, ezan bildirimi, kıble, Kur'an metni ve meali, temel dualar, zikirmatik.
+Ücretsiz kalacaklar: vakitler, ezan bildirimi, kıble, Kur'an metni ve meali, temel dualar, zikirmatik, grup hatim.
+
+Grup hatim ücretsiz kalıyor: zaten ücretsizdi (geri almak kullanıcıyı kızdırır), davet kodu uygulamayı yayıyor, kilit ancak sunucu tarafında güvenli uygulanabilir.
 
 | Özellik | Mevcut kod | Neden |
 |---|---|---|
 | Ezan sesi seçimi (birden fazla müezzin) | `config/adhanSounds`, native AdhanForegroundService | Muslim Pro'nun en bilinen Pro özelliği; her gün 5 kez duyuluyor |
 | Kur'an sesini çevrimdışı indirme, hafız seçimi | ReciterBrowser, QuranRadio | Ramazan'da mukabele ve teravih |
-| Aile / grup hatim: sınırsız grup, ilerleme bildirimi | social/HatimDetail, useGroupHatim | Aile planına zemin; paylaşınca uygulama yayılıyor |
 | Ramazan paketi: kişisel hatim planı, oruç ve kaza istatistikleri, haftalık rapor | FastingTracker, WeeklyReportModal | Mevsimsel satın alma anı |
 | Widget özelleştirme (tüm vakitler, tema) | PrayerWidget, ZikirWidget | Günlük görünürlük |
 | Asistan: ücretsizde günlük sınır, Pro'da sınırsız | AssistantShell, PremiumMomentCard | Sunucu maliyeti var; sınırı maliyete göre koy |
@@ -62,14 +63,13 @@ Tam kaldırma ölçütü: aylık Pro geliri aylık AdMob gelirini geçtiğinde y
 ## Takvim
 
 - **Miraç sürümü (yayın ~28 Aralık, Miraç 4 Ocak)**:
-  - bildirim düzeltmesi;
+  - bildirim düzeltmesi (yapıldı);
   - satın alma testi;
-  - ibadet ekranlarından reklam kaldırma;
+  - ibadet ekranlarından reklam kaldırma (yapıldı);
   - yıllık plana deneme.
 - **Ramazan sürümü (yayın ~25 Ocak)**:
-  - ezan sesi seçimi;
-  - çevrimdışı Kur'an sesi;
-  - aile hatimi;
-  - onboarding paywall'ı;
+  - ezan sesi seçimi (yapıldı: 2 açık lisanslı kayıt; Türk usulü kayıt izinli kaynak bulununca eklenecek);
+  - çevrimdışı Kur'an sesi (yapıldı: ReciterBrowser'da sure indirme);
+  - onboarding paywall'ı (yapıldı: Pro olmayan herkese bir kez; `config/premiumMoments` ile kapatılır);
   - Ramazan teklifi.
 - **Ramazan sonrası (Mart)**: rakamlara bakıp reklamın tamamen kaldırılmasına karar ver.
