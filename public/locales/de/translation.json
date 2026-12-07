@@ -798,7 +798,8 @@
     },
     "send": "Senden",
     "readyAiMode": "Ruhiger, persönlicher Begleitmodus",
-    "aiInputPlaceholder": "Schreib kurz, was du heute brauchst"
+    "aiInputPlaceholder": "Schreib kurz, was du heute brauchst",
+    "dailyLimitReached": "Du hast heute alle {{max}} kostenlosen KI-Fragen genutzt. Morgen geht es weiter; mit Pro ohne Limit."
   },
   "community": {
     "title": "Gemeinschaft",

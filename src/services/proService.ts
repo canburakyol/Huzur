@@ -6,6 +6,7 @@ import crashlyticsReporter from "../utils/crashlyticsReporter";
 import { useAppStore } from "../stores/useAppStore";
 
 type FreeLimits = {
+  assistant_ai: number;
   nuzul_ai: number;
   tajweed_ai: number;
   word_analysis: number;
@@ -64,6 +65,8 @@ type PersistOptions = {
 }
 
 const FREE_LIMITS: FreeLimits = {
+  // AI guide answers per day; the server also caps everyone at 40/hour.
+  assistant_ai: 5,
   nuzul_ai: 2,
   tajweed_ai: 1,
   word_analysis: 3,
@@ -437,7 +440,7 @@ type ProFeature = {
 }
 
 export const PRO_FEATURES: ProFeature[] = [
-  { id: "unlimited_ai", icon: "\u{1F916}", title: "Sınırsız AI Rehber", description: "Nüzul sebebi ve tecvid asistanına sınırsız soru" },
+  { id: "unlimited_ai", icon: "\u{1F916}", title: "Sınırsız AI Rehber", description: "AI rehbere sınırsız soru; ücretsizde günde 5" },
   { id: "all_surahs", icon: "\u{1F4D6}", title: "Tüm Sureler", description: "114 surenin tamamında kelime analizi ve hafızlık" },
   { id: "no_ads", icon: "\u{1F6AB}", title: "Reklamsız Deneyim", description: "Odaklanmanızı bozacak hiçbir reklam yok" },
   { id: "themes", icon: "\u{1F3A8}", title: "Premium Temalar", description: "Huzur veren özel tasarım ve renk seçenekleri" },

@@ -117,4 +117,18 @@ describe('proService', () => {
     expect(isPro()).toBe(false);
     expect(secureStorageMock.clearProStatus).toHaveBeenCalled();
   });
+
+  it("allows 5 free assistant answers a day, then blocks", async () => {
+    const saved = {};
+    secureStorageMock.getProStatus.mockResolvedValue(null);
+    secureStorageMock.getItem.mockImplementation(async (key) => saved[key] ?? null);
+    secureStorageMock.setItem.mockImplementation(async (key, value) => { saved[key] = value; });
+    const { checkLimit, consumeLimit } = await import("./proService");
+
+    for (let i = 0; i < 5; i += 1) {
+      expect((await checkLimit("assistant_ai")).allowed).toBe(true);
+      await consumeLimit("assistant_ai");
+    }
+    await expect(checkLimit("assistant_ai")).resolves.toMatchObject({ allowed: false, remaining: 0, max: 5 });
+  });
 });

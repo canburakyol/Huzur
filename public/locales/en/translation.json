@@ -798,7 +798,8 @@
     },
     "send": "Send",
     "readyAiMode": "Calm, personal guide mode",
-    "aiInputPlaceholder": "Briefly write what you need today"
+    "aiInputPlaceholder": "Briefly write what you need today",
+    "dailyLimitReached": "You have used today's {{max}} free AI questions. They reset tomorrow; Pro has no limit."
   },
   "community": {
     "title": "Community",

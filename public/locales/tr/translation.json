@@ -914,7 +914,8 @@
     },
     "send": "Gönder",
     "readyAiMode": "Sakin ve kişisel rehber modu",
-    "aiInputPlaceholder": "Bugün neye ihtiyacın olduğunu kısaca yaz"
+    "aiInputPlaceholder": "Bugün neye ihtiyacın olduğunu kısaca yaz",
+    "dailyLimitReached": "Bugünkü {{max}} ücretsiz AI sorunu kullandın. Yarın yeniden açılır; Pro'da sınır yok."
   },
   "community": {
     "title": "Cemaat",

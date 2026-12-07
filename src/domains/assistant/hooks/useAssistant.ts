@@ -11,6 +11,7 @@ import {
   getPremiumMoment,
   openPremiumMoment,
 } from '../../../services/premiumMomentService';
+import { checkLimit, consumeLimit } from '../../../services/proService';
 import { buildWeeklySocialSummary } from '../../../services/weeklySocialService';
 import {
   ANALYTICS_EVENTS,
@@ -197,6 +198,28 @@ const useAssistant = ({
         return;
       }
 
+      // shortcut: the daily free limit is counted on the device; move it into askAssistantV2 if people bypass it.
+      const limit = isProUser ? null : await checkLimit('assistant_ai');
+      if (limit && !limit.allowed) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: getNextMessageId(),
+            type: 'bot',
+            text: t('assistant.dailyLimitReached', {
+              max: limit.max,
+              defaultValue: "Bugünkü {{max}} ücretsiz AI sorunu kullandın. Yarın yeniden açılır; Pro'da sınır yok.",
+            }),
+            meta: null,
+          },
+        ]);
+        setPremiumMoment(
+          getPremiumMoment({ isPro: false, source: 'assistant_limit', momentType: 'assistant_success', assistantUsage: limit.max })
+        );
+        setIsTyping(false);
+        return;
+      }
+
       try {
         logAssistantV2Requested('assistant_tab', 'chat', {
           hasFamily: !!family,
@@ -231,6 +254,7 @@ const useAssistant = ({
         });
 
         setMessages((prev) => [...prev, { id: getNextMessageId(), type: 'bot', text: reply.text, meta: reply.meta }]);
+        if (!isProUser) void consumeLimit('assistant_ai');
 
         if (premiumMomentsEnabled && !isProUser) {
           setPremiumMoment(

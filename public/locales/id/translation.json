@@ -798,7 +798,8 @@
     },
     "send": "Kirim",
     "readyAiMode": "Mode pemandu yang tenang dan personal",
-    "aiInputPlaceholder": "Tulis singkat apa yang kamu butuhkan hari ini"
+    "aiInputPlaceholder": "Tulis singkat apa yang kamu butuhkan hari ini",
+    "dailyLimitReached": "Kamu sudah memakai {{max}} pertanyaan AI gratis hari ini. Besok tersedia lagi; Pro tanpa batas."
   },
   "community": {
     "title": "Komunitas",
