@@ -292,6 +292,7 @@ export const adMobService: AdMobServiceType = {
         try {
             await AdMob.hideBanner();
             await AdMob.removeBanner();
+            syncBottomBannerReservation(0);
             await adLog('[AdMob] banner hidden and removed');
         } catch (e) {
             await adWarn('[AdMob] hide banner failed', e);

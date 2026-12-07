@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import LoadingSpinner from '../LoadingSpinner';
+import { isAdFreeScreen } from '../../services/bannerLayout';
 
 const FeatureManager = lazy(() => import('../FeatureManager'));
 const BottomNav = lazy(() => import('../BottomNav'));
@@ -29,7 +30,7 @@ function AppFeatureOverlay({
   return (
     <div
       data-i18n-autolocalize="true"
-      className={`app-container feature-route-shell${!isQuranScreen && bannerEnabled ? ' has-bottom-banner' : ''}`}
+      className={`app-container feature-route-shell${bannerEnabled && !isAdFreeScreen(activeTab, activeFeature) ? ' has-bottom-banner' : ''}`}
     >
       <Suspense fallback={<LoadingSpinner height="100vh" />}>
         <FeatureManager

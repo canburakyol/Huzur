@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getBottomBannerReservationPx } from "./bannerLayout";
+import { isAdFreeScreen, getBottomBannerReservationPx } from "./bannerLayout";
 
 describe("getBottomBannerReservationPx", () => {
   it("adds a safety gutter above the native banner so bottom navigation stays above it", () => {
@@ -15,5 +15,15 @@ describe("getBottomBannerReservationPx", () => {
   it("does not reserve space after the banner is hidden or fails to load", () => {
     expect(getBottomBannerReservationPx(0)).toBe(0);
     expect(getBottomBannerReservationPx(-1)).toBe(0);
+  });
+});
+
+describe("isAdFreeScreen", () => {
+  it("keeps worship screens ad-free and leaves other screens alone", () => {
+    expect(isAdFreeScreen("prayers", null)).toBe(true);
+    expect(isAdFreeScreen("home", "zikirmatik")).toBe(true);
+    expect(isAdFreeScreen("quran", "settings")).toBe(false);
+    expect(isAdFreeScreen("home", null)).toBe(false);
+    expect(isAdFreeScreen("home", "library")).toBe(false);
   });
 });

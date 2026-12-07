@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import AppHomeTabContent from './AppHomeTabContent';
 import AppOverlays from './AppOverlays';
+import { isAdFreeScreen } from '../../services/bannerLayout';
 
 const BottomNav = lazy(() => import('../BottomNav'));
 const HamburgerMenu = lazy(() => import('../HamburgerMenu'));
@@ -70,7 +71,7 @@ function AppChrome({ controller }) {
 
       {!hasBlockingOverlay && (
         <div
-          className={`app-container ${appInit.bannerEnabled && navigation.activeTab !== 'quran' ? 'has-bottom-banner' : ''}`}
+          className={`app-container ${appInit.bannerEnabled && !isAdFreeScreen(navigation.activeTab) ? 'has-bottom-banner' : ''}`}
           style={{ position: 'relative', paddingBottom: navigation.activeTab === 'quran' ? '0' : 'var(--bottom-stack-height)' }}
         >
           {navigation.activeTab === 'home' && (

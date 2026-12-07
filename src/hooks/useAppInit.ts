@@ -5,6 +5,7 @@ import { detectAndSetLanguage } from "../services/languageService";
 import { ONBOARDING_COMPLETED_EVENT, TIMING, STORAGE_KEYS } from "../constants";
 import { storageService } from "../services/storageService";
 import { isInAdGracePeriod } from "../services/adGracePeriod";
+import { isAdFreeScreen } from "../services/bannerLayout";
 import { logger } from "../utils/logger";
 import { scheduleDeferredTask } from "../utils/startupScheduler";
 import crashlyticsReporter from "../utils/crashlyticsReporter";
@@ -176,13 +177,12 @@ export const useAppInit = (
       };
     }
 
-    // The bottom banner is a native view above the WebView: on the paywall it would cover the terms and restore button.
-    if (isLocationConsentVisible || activeTab === "quran" || activeFeature === "quran" || activeFeature === "pro") {
+    if (isLocationConsentVisible || isAdFreeScreen(activeTab, activeFeature)) {
       void import("../services/admobService")
         .then(({ adMobService }) => adMobService.hideBanner())
         .catch((error) => {
           if (!isCancelled) {
-            logger.warn("[useAppInit] Quran banner cleanup failed:", error);
+            logger.warn("[useAppInit] ad-free screen banner cleanup failed:", error);
           }
         });
 

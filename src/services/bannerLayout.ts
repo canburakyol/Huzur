@@ -27,3 +27,15 @@ export const syncBottomBannerReservation = (nativeBannerHeightPx: number, insetO
     `${getBottomBannerReservationPx(nativeBannerHeightPx, insetOffsetPx)}px`,
   );
 };
+
+// Worship screens stay ad-free for everyone; "pro" is here because the native banner would cover the paywall's terms and restore button.
+const AD_FREE_TABS = new Set(["quran", "prayers"]);
+const AD_FREE_FEATURES = new Set([
+  "quran", "wordByWord", "quranMemorize", "tajweedTutor", "hatimCoach",
+  "prayers", "qibla", "prayerTeacher", "nafilePrayers",
+  "zikirmatik", "tespihat", "adhkar", "esmaUlHusna", "duaTracker",
+  "pro",
+]);
+
+export const isAdFreeScreen = (activeTab?: string | null, activeFeature?: string | null): boolean =>
+  activeFeature ? AD_FREE_FEATURES.has(activeFeature) : AD_FREE_TABS.has(activeTab ?? "");
