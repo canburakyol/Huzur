@@ -541,7 +541,9 @@
       "reassurance": "İstediğin zaman Google Play'den iptal edebilirsin."
     },
     "yearlyFocus": "Yıllık ödersen aylığa göre daha uygun.",
-    "monthlyFocus": "Her ay yenilenir, istediğin zaman iptal edebilirsin."
+    "monthlyFocus": "Her ay yenilenir, istediğin zaman iptal edebilirsin.",
+    "trialThen": "{{days}} gün ücretsiz, sonra {{price}}. Deneme bitmeden iptal edersen ücret alınmaz.",
+    "trialCta": "{{days}} gün ücretsiz dene"
   },
   "wordByWord": {
     "title": "Kelime Kelime",

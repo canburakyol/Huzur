@@ -460,7 +460,9 @@
       "reassurance": "Jederzeit bei Google Play kündbar."
     },
     "yearlyFocus": "Günstiger als monatlich zu zahlen.",
-    "monthlyFocus": "Monatlich verlängert, jederzeit kündbar."
+    "monthlyFocus": "Monatlich verlängert, jederzeit kündbar.",
+    "trialThen": "{{days}} Tage kostenlos, danach {{price}}. Kündigst du vor Ende der Testphase, wird nichts berechnet.",
+    "trialCta": "{{days}} Tage kostenlos testen"
   },
   "wordByWord": {
     "title": "Wort für Wort",

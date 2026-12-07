@@ -460,7 +460,9 @@
       "reassurance": "Cancel anytime in Google Play."
     },
     "yearlyFocus": "Better value than paying monthly.",
-    "monthlyFocus": "Renews monthly, cancel anytime."
+    "monthlyFocus": "Renews monthly, cancel anytime.",
+    "trialThen": "{{days}} days free, then {{price}}. Cancel before the trial ends and you won't be charged.",
+    "trialCta": "Try {{days}} days free"
   },
   "wordByWord": {
     "title": "Word by Word",

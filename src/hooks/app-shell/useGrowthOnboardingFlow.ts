@@ -74,7 +74,7 @@ export function useGrowthOnboardingFlow({
     return !storageService.getBoolean(STORAGE_KEYS.ONBOARDING_COMPLETED, false);
   });
   const [onboardingConfig, setOnboardingConfig] = useState<OnboardingConfig | null>(null);
-  const [aiFeatureFlags, setAiFeatureFlags] = useState<Record<string, unknown> | null>(null);
+  const [, setAiFeatureFlags] = useState<Record<string, unknown> | null>(null);
   const [referralProgress, setReferralProgress] = useState<ReferralProgress>(() => getReferralProgress());
   const [referralServerSnapshot, setReferralServerSnapshot] = useState<ReferralServerSnapshot | null>(null);
   const [onboardingStep, setOnboardingStep] = useState(() => {
@@ -208,9 +208,8 @@ export function useGrowthOnboardingFlow({
   };
 
   const handleGrowthComplete = async ({
-    premiumTeaserEnabled = false,
     selectedGoal = getStoredPrimaryGoal(),
-  } = {}): Promise<void> => {
+  }: { premiumTeaserEnabled?: boolean; selectedGoal?: string } = {}): Promise<void> => {
     storageService.setBoolean(STORAGE_KEYS.ONBOARDING_COMPLETED, true);
     window.dispatchEvent(new CustomEvent(ONBOARDING_COMPLETED_EVENT));
     storageService.removeItem(STORAGE_KEYS.ONBOARDING_STEP);
@@ -253,7 +252,8 @@ export function useGrowthOnboardingFlow({
 
     setActiveTab("home", "growth_onboarding_complete");
 
-    if (premiumTeaserEnabled && aiFeatureFlags?.premium_moments_v1_enabled && !isProUser) {
+    // Most trials start on day one, so every new user sees the paywall once; config/premiumMoments enabled:false turns it off.
+    if (!isProUser) {
       window.setTimeout(() => {
         const premiumMoment = {
           isPro: false,

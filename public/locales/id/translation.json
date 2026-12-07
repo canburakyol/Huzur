@@ -460,7 +460,9 @@
       "reassurance": "Batalkan kapan saja di Google Play."
     },
     "yearlyFocus": "Lebih hemat daripada bayar bulanan.",
-    "monthlyFocus": "Diperpanjang bulanan, batalkan kapan saja."
+    "monthlyFocus": "Diperpanjang bulanan, batalkan kapan saja.",
+    "trialThen": "Gratis {{days}} hari, lalu {{price}}. Batalkan sebelum masa uji coba berakhir dan kamu tidak akan ditagih.",
+    "trialCta": "Coba gratis {{days}} hari"
   },
   "wordByWord": {
     "title": "Kata per Kata",

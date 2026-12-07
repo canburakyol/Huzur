@@ -69,6 +69,16 @@ const matchesPackage = (pkg, recommendedPackage) => {
   return false;
 };
 
+const TRIAL_UNIT_DAYS = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
+
+// Free-trial length in days from the Play offer RevenueCat attaches to the package; 0 when there is none.
+export const getFreeTrialDays = (pkg) => {
+  const intro = pkg?.product?.introPrice;
+  if (!intro || Number(intro.price) !== 0) return 0;
+  const unitDays = TRIAL_UNIT_DAYS[String(intro.periodUnit || '').toUpperCase()] || 0;
+  return unitDays * (Number(intro.periodNumberOfUnits) || 0);
+};
+
 const sortPackages = (packages = [], recommendedPackage = 'yearly') => {
   return [...packages].sort((left, right) => {
     const leftScore = matchesPackage(left, recommendedPackage) ? 1 : 0;
@@ -393,6 +403,7 @@ const ProUpgrade = ({
           ) : (
             packages.map((pkg) => {
               const highlighted = matchesPackage(pkg, moment.recommendedPackage);
+              const trialDays = getFreeTrialDays(pkg);
               return (
                 <button
                   key={pkg?.identifier || pkg?.product?.title}
@@ -404,12 +415,16 @@ const ProUpgrade = ({
                   <div className="package-title">{pkg?.product?.title || t('pro.package')}</div>
                   <div className="package-price">{pkg?.product?.priceString || '-'}</div>
                   <div className="package-desc">
-                    {matchesPackage(pkg, 'yearly')
-                      ? t('pro.yearlyFocus', 'Yıllık ödersen aylığa göre daha uygun.')
-                      : t('pro.monthlyFocus', 'Her ay yenilenir, istediğin zaman iptal edebilirsin.')}
+                    {trialDays > 0
+                      ? t('pro.trialThen', '{{days}} gün ücretsiz, sonra {{price}}. Deneme bitmeden iptal edersen ücret alınmaz.', { days: trialDays, price: pkg?.product?.priceString || '' })
+                      : matchesPackage(pkg, 'yearly')
+                        ? t('pro.yearlyFocus', 'Yıllık ödersen aylığa göre daha uygun.')
+                        : t('pro.monthlyFocus', 'Her ay yenilenir, istediğin zaman iptal edebilirsin.')}
                   </div>
                   <div className="package-cta">
-                    {referralCopy.cta || uiCopy.cta}
+                    {referralCopy.cta || (trialDays > 0
+                      ? t('pro.trialCta', '{{days}} gün ücretsiz dene', { days: trialDays })
+                      : uiCopy.cta)}
                   </div>
                 </button>
               );
