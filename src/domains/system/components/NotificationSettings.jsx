@@ -160,6 +160,11 @@ const NotificationSettings = () => {
           <span className="hz-label" style={{ fontSize: 13 }}>
             {t('settings.adhanSoundDesc', 'Telefon sessiz ya da titreşimdeyken ezan okunmaz, yalnızca bildirim gelir.')}
           </span>
+          {prefs.adhanSound && (
+            <span className="hz-label" style={{ fontSize: 13 }}>
+              {t('settings.adhanFajrNote', 'Sabah ezanında farklı bir ibare okunduğu için sabah vaktinde bu kayıt çalınmaz, yalnızca bildirim gelir.')}
+            </span>
+          )}
         </label>
       )}
 

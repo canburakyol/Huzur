@@ -412,7 +412,12 @@
     "exactAlarmButton": "Aktivieren",
     "adhanSound": "Adhan",
     "adhanSoundOff": "Kein Adhan, nur Benachrichtigung",
-    "adhanSoundDesc": "Ist das Telefon lautlos oder auf Vibration, wird kein Adhan abgespielt, nur eine Benachrichtigung."
+    "adhanSoundDesc": "Ist das Telefon lautlos oder auf Vibration, wird kein Adhan abgespielt, nur eine Benachrichtigung.",
+    "adhanSounds": {
+      "classic": "Klassisch",
+      "madinah": "Medina (Prophetenmoschee)"
+    },
+    "adhanFajrNote": "Der Fadschr-Adhan hat eine zusätzliche Zeile, daher wird diese Aufnahme beim Fadschr nicht abgespielt; du bekommst nur die Benachrichtigung."
   },
   "pro": {
     "title": "Huzur Pro",
@@ -4524,7 +4529,9 @@
       "diyanet": "Referenz für Gebetszeiten in der Türkei",
       "react": "Entwicklung der Benutzeroberfläche",
       "vite": "Build- und Entwicklungsumgebung",
-      "lucide": "Icon-Bibliothek"
+      "lucide": "Icon-Bibliothek",
+      "adhanClassic": "Adhan (Klassisch). Wikimedia Commons; gekürzt und in der Lautstärke angeglichen.",
+      "adhanMadinah": "Adhan (Medina). Freesound / Wikimedia Commons; gekürzt und in der Lautstärke angeglichen. creativecommons.org/licenses/by/3.0"
     },
     "license": {
       "openUse": "Freie Nutzung",

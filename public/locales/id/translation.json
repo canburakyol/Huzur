@@ -412,7 +412,12 @@
     "exactAlarmButton": "Aktifkan",
     "adhanSound": "Azan",
     "adhanSoundOff": "Tanpa azan, hanya notifikasi",
-    "adhanSoundDesc": "Saat ponsel dalam mode senyap atau getar, azan tidak diputar; hanya notifikasi yang muncul."
+    "adhanSoundDesc": "Saat ponsel dalam mode senyap atau getar, azan tidak diputar; hanya notifikasi yang muncul.",
+    "adhanSounds": {
+      "classic": "Klasik",
+      "madinah": "Madinah (Masjid Nabawi)"
+    },
+    "adhanFajrNote": "Azan Subuh memiliki kalimat tambahan, jadi rekaman ini tidak diputar saat Subuh; kamu hanya mendapat notifikasi."
   },
   "pro": {
     "title": "Huzur Pro",
@@ -4524,7 +4529,9 @@
       "diyanet": "Acuan waktu salat di Turki",
       "react": "Pengembangan antarmuka pengguna",
       "vite": "Lingkungan build dan pengembangan",
-      "lucide": "Pustaka ikon"
+      "lucide": "Pustaka ikon",
+      "adhanClassic": "Azan (Klasik). Wikimedia Commons; dipotong dan volumenya disamakan.",
+      "adhanMadinah": "Azan (Madinah). Freesound / Wikimedia Commons; dipotong dan volumenya disamakan. creativecommons.org/licenses/by/3.0"
     },
     "license": {
       "openUse": "Penggunaan terbuka",

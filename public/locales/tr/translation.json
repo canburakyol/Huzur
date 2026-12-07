@@ -493,7 +493,12 @@
     "exactAlarmButton": "İzni aç",
     "adhanSound": "Ezan sesi",
     "adhanSoundOff": "Ezan yok, yalnızca bildirim",
-    "adhanSoundDesc": "Telefon sessiz ya da titreşimdeyken ezan okunmaz, yalnızca bildirim gelir."
+    "adhanSoundDesc": "Telefon sessiz ya da titreşimdeyken ezan okunmaz, yalnızca bildirim gelir.",
+    "adhanSounds": {
+      "classic": "Klasik",
+      "madinah": "Medine (Mescid-i Nebevi)"
+    },
+    "adhanFajrNote": "Sabah ezanında farklı bir ibare okunduğu için sabah vaktinde bu kayıt çalınmaz, yalnızca bildirim gelir."
   },
   "pro": {
     "title": "Huzur Pro'ya Geçin",
@@ -662,7 +667,9 @@
       "diyanet": "Türkiye namaz vakitleri referansı",
       "react": "Kullanıcı arayüzü geliştirme",
       "vite": "Build ve geliştirme ortamı",
-      "lucide": "İkon kütüphanesi"
+      "lucide": "İkon kütüphanesi",
+      "adhanClassic": "Ezan (Klasik). Wikimedia Commons; kesildi ve ses seviyesi eşitlendi.",
+      "adhanMadinah": "Ezan (Medine). Freesound / Wikimedia Commons; kesildi ve ses seviyesi eşitlendi. creativecommons.org/licenses/by/3.0"
     },
     "license": {
       "openUse": "Açık Kullanım",

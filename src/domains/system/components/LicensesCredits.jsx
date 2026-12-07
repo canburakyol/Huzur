@@ -58,6 +58,16 @@ const LicensesCredits = ({ onClose }) => {
                     name: 'Mahmoud Khalil Al-Husary',
                     description: t('licenses.items.classicEgypt'),
                     license: 'Public Domain'
+                },
+                {
+                    name: "Adam-synagda — 'Beautiful adhan'",
+                    description: t('licenses.items.adhanClassic', 'Ezan (Klasik). Wikimedia Commons; kesildi ve ses seviyesi eşitlendi.'),
+                    license: 'CC0 1.0'
+                },
+                {
+                    name: "ejaz215 — 'Call to prayer from the Prophet’s Mosque'",
+                    description: t('licenses.items.adhanMadinah', 'Ezan (Medine). Freesound / Wikimedia Commons; kesildi ve ses seviyesi eşitlendi. creativecommons.org/licenses/by/3.0'),
+                    license: 'CC BY 3.0'
                 }
             ]
         },

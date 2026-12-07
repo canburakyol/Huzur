@@ -412,7 +412,12 @@
     "exactAlarmButton": "Turn on",
     "adhanSound": "Adhan",
     "adhanSoundOff": "No adhan, notification only",
-    "adhanSoundDesc": "When the phone is on silent or vibrate, no adhan plays; you get a notification instead."
+    "adhanSoundDesc": "When the phone is on silent or vibrate, no adhan plays; you get a notification instead.",
+    "adhanSounds": {
+      "classic": "Classic",
+      "madinah": "Madinah (Prophet's Mosque)"
+    },
+    "adhanFajrNote": "The Fajr adhan has an extra line, so this recording does not play at Fajr; you get the notification only."
   },
   "pro": {
     "title": "Upgrade to Huzur Pro",
@@ -4283,7 +4288,9 @@
       "diyanet": "Reference for prayer times in Turkey",
       "react": "User interface development",
       "vite": "Build and development environment",
-      "lucide": "Icon library"
+      "lucide": "Icon library",
+      "adhanClassic": "Adhan (Classic). Wikimedia Commons; trimmed and loudness-matched.",
+      "adhanMadinah": "Adhan (Madinah). Freesound / Wikimedia Commons; trimmed and loudness-matched. creativecommons.org/licenses/by/3.0"
     },
     "license": {
       "openUse": "Open use",
