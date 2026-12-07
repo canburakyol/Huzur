@@ -5903,6 +5903,7 @@
       },
       "kandil": {
         "title": "🕯️ Gesegnete Nacht",
+        "titleNamed": "🕯️ Heute Nacht: {{name}}",
         "body": "Erfrische dein Herz in dieser gesegneten Nacht mit Bittgebet und Dhikr.",
         "bodyDiaspora": "Erfrische dein Herz mit einem kurzen Bittgebet und Dhikr für diese gesegnete Nacht."
       }

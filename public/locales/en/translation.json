@@ -5903,6 +5903,7 @@
       },
       "kandil": {
         "title": "🕯️ Blessed night",
+        "titleNamed": "🕯️ Tonight: {{name}}",
         "body": "Refresh your heart with supplication and dhikr on this blessed night.",
         "bodyDiaspora": "Refresh your heart with a short supplication and dhikr for this blessed night."
       }

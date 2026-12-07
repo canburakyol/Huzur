@@ -87,7 +87,8 @@ vi.mock('./experimentService', () => ({
   getExperimentVariant: vi.fn(() => 'A'),
 }));
 
-vi.mock('./campaignService', () => ({
+vi.mock('./campaignService', async (importOriginal) => ({
+  isKandilDay: (await importOriginal()).isKandilDay,
   getActiveCampaign: vi.fn(() => ({ id: 'evergreen', region: 'local', variant: 'A' })),
   resolveCampaignCopy: vi.fn(({ fallbackTitle, fallbackBody }) => ({ title: fallbackTitle, body: fallbackBody })),
 }));
@@ -181,7 +182,7 @@ describe('smartNotificationService (Unified)', () => {
 
   it('keeps prayer notification IDs clear of streak, sticky, reminder and winback IDs on every day', async () => {
     const { prayerNotificationId } = await importService();
-    const reserved = new Set([1000, 1001, 2000, 2001, 2002, 3100, 3101, 3102, 999]);
+    const reserved = new Set([1000, 1001, 2000, 2001, 2002, 2100, 2101, 2102, 3100, 3101, 3102, 999]);
     for (let day = 1; day <= 31; day += 1) {
       const date = new Date(2026, 0, day);
       for (let index = 0; index < 6; index += 1) {
@@ -267,13 +268,39 @@ describe('smartNotificationService (Unified)', () => {
     }));
   });
 
+  it('keeps distinct daily reminder titles even when a campaign copy is active', async () => {
+    const campaign = await import('./campaignService');
+    campaign.resolveCampaignCopy.mockReturnValue({ title: '🕌 Vakit hatırlatması', body: 'kampanya' });
+    const { scheduleDailyReminders } = await importService();
+
+    await scheduleDailyReminders();
+
+    const scheduled = localNotificationsMock.schedule.mock.calls[0][0].notifications.filter((n) => n.id < 2100);
+    expect(scheduled).toHaveLength(3);
+    expect(scheduled.some((n) => n.title === '🕌 Vakit hatırlatması')).toBe(false);
+    expect(new Set(scheduled.map((item) => item.title)).size).toBe(3);
+    campaign.resolveCampaignCopy.mockImplementation(({ fallbackTitle, fallbackBody }) => ({ title: fallbackTitle, body: fallbackBody }));
+  });
+
+  it('schedules a named kandil notification at 19:00 on the kandil night', async () => {
+    const { buildKandilNotifications } = await importService();
+
+    const notifications = buildKandilNotifications(new Date(2026, 11, 7, 12), { reminder: true, quietHoursEnabled: false });
+
+    expect(notifications.length).toBeGreaterThan(0);
+    expect(notifications[0].id).toBe(2100);
+    expect(notifications[0].schedule.at).toEqual(new Date(2026, 11, 10, 19, 0, 0, 0));
+    expect(notifications[0].title).toContain('Regaib');
+    expect(notifications.every((n) => n.id >= 2100 && n.id <= 2102)).toBe(true);
+  });
+
   it('keeps fallback copy when AI push hints fail', async () => {
     aiHintMock.getPersonalizedPushHintsV1.mockRejectedValue(new Error('offline'));
     const { scheduleDailyReminders } = await importService();
 
     await scheduleDailyReminders();
 
-    const scheduled = localNotificationsMock.schedule.mock.calls[0][0].notifications;
+    const scheduled = localNotificationsMock.schedule.mock.calls[0][0].notifications.filter((n) => n.id < 2100);
     expect(scheduled).toHaveLength(3);
     expect(new Set(scheduled.map((item) => item.title)).size).toBe(3);
   });
@@ -286,7 +313,7 @@ describe('smartNotificationService (Unified)', () => {
 
     await scheduleDailyReminders();
 
-    const scheduled = localNotificationsMock.schedule.mock.calls[0][0].notifications;
+    const scheduled = localNotificationsMock.schedule.mock.calls[0][0].notifications.filter((n) => n.id < 2100);
     expect(scheduled).toHaveLength(3);
     expect(new Set(scheduled.map((item) => item.title)).size).toBe(3);
   });

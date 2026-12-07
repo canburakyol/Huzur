@@ -5,7 +5,8 @@ import i18n from '../i18n';
 import { logger } from '../utils/logger';
 import { analyticsService, ANALYTICS_EVENTS } from './analyticsService';
 import { getExperimentVariant } from './experimentService';
-import { getActiveCampaign, resolveCampaignCopy } from './campaignService';
+import { getActiveCampaign, isKandilDay, resolveCampaignCopy } from './campaignService';
+import { parseLocalDate, upcomingReligiousDays } from '../data/religiousDays';
 import { getOptimalReminderHour } from './userActivityTracker';
 import { getPersonalizedPushHintsV1 } from './aiService';
 import { buildAiContext } from './aiContextService';
@@ -404,12 +405,11 @@ export const schedulePrayerNotifications = async (
     if (prayer !== 'Sunrise' && !nativeAdhanOn && prayerTime > new Date()) {
       if (!shouldScheduleAt(prayerTime, prefs, 'prayer_main')) continue;
 
-      const campaignCopy = resolveCampaignCopy({
-        campaign,
-        type: 'reminder',
-        fallbackTitle: `${nt('main.titlePrefix', 'Ezan vakti')}: ${prayerNames[prayer] || prayer}`,
-        fallbackBody: nt('main.body', 'Vakit girdi. Haydi namaza!')
-      });
+      // Not resolveCampaignCopy: it has copy for every day (evergreen too) and would drop the prayer name.
+      const campaignCopy = {
+        title: `${nt('main.titlePrefix', 'Ezan vakti')}: ${prayerNames[prayer] || prayer}`,
+        body: nt('main.body', 'Vakit girdi. Haydi namaza!')
+      };
       const variantFallback = getPushCopyVariantText({
         variant: pushVariant,
         campaign,
@@ -460,12 +460,7 @@ export const schedulePrayerNotifications = async (
       if (preTime > new Date()) {
         if (!shouldScheduleAt(preTime, prefs, 'prayer_pre')) continue;
 
-        const campaignCopy = resolveCampaignCopy({
-          campaign,
-          type: 'reminder',
-          fallbackTitle: config.title,
-          fallbackBody: config.body
-        });
+        const campaignCopy = { title: config.title, body: config.body };
         const variantFallback = getPushCopyVariantText({
           variant: pushVariant,
           campaign,
@@ -599,6 +594,41 @@ export const scheduleStreakNotifications = async (currentStreak: number): Promis
   }
 };
 
+const KANDIL_NOTIFICATION_ID_BASE = 2100;
+const KANDIL_NOTIFICATION_HOUR = 19;
+
+// One-shot "Bu gece Regaib Kandili" for the next kandil nights; rescheduled with the daily reminders on app start.
+export const buildKandilNotifications = (now: Date = new Date(), prefs: NotificationPreferences = getNotificationPreferences()): ScheduledNotification[] => {
+  const kandils = upcomingReligiousDays(now).filter((day) => isKandilDay(parseLocalDate(day.date))).slice(0, 3);
+  const notifications: ScheduledNotification[] = [];
+
+  for (const [index, day] of kandils.entries()) {
+    const at = parseLocalDate(day.date);
+    at.setHours(KANDIL_NOTIFICATION_HOUR, 0, 0, 0);
+    if (at <= now || !shouldScheduleAt(at, prefs, 'reminder')) continue;
+
+    const campaign = { ...getActiveCampaign(at), id: 'kandil' as const };
+    const copy = resolveCampaignCopy({ campaign, type: 'reminder' });
+    notifications.push({
+      id: KANDIL_NOTIFICATION_ID_BASE + index,
+      title: i18n.t('notify.campaign.kandil.titleNamed', { defaultValue: '🕯️ Bu gece {{name}}', name: day.name }),
+      body: copy.body,
+      schedule: { at, allowWhileIdle: true },
+      sound: NOTIFICATION_CHANNELS.REMINDER.sound ?? undefined,
+      channelId: NOTIFICATION_CHANNELS.REMINDER.id,
+      smallIcon: 'ic_notification',
+      extra: {
+        type: 'reminder',
+        reminderId: `kandil_${day.kind}`,
+        campaign: campaign.id,
+        campaign_variant: campaign.variant
+      }
+    });
+  }
+
+  return notifications;
+};
+
 export const scheduleDailyReminders = async (): Promise<void> => {
   const prefs = getNotificationPreferences();
   if (!prefs.reminder) return;
@@ -623,15 +653,11 @@ export const scheduleDailyReminders = async (): Promise<void> => {
 
       const campaign = getActiveCampaign(scheduleTime);
       const pushVariant = getExperimentVariant('push_copy_v1');
-      const campaignCopy = resolveCampaignCopy({
-        campaign,
-        type: 'reminder',
-        fallbackTitle: config.title,
-        fallbackBody: config.body
-      });
+      // These repeat daily with fixed text, so no day-specific (Friday, kandil) copy here; kandil nights get their own below.
+      const campaignCopy = { title: config.title, body: config.body };
       const variantFallback = getPushCopyVariantText({
         variant: pushVariant,
-        campaign,
+        campaign: { id: 'evergreen' },
         baseTitle: campaignCopy.title,
         baseBody: campaignCopy.body
       });
@@ -672,6 +698,7 @@ export const scheduleDailyReminders = async (): Promise<void> => {
         }
       });
     }
+    notifications.push(...buildKandilNotifications(new Date(), prefs));
   } catch (error) {
     logger.error('Notifications: Reminder generation error', error);
     return;

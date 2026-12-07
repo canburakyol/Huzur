@@ -5903,6 +5903,7 @@
       },
       "kandil": {
         "title": "🕯️ Malam istimewa",
+        "titleNamed": "🕯️ Malam ini: {{name}}",
         "body": "Lapangkan hatimu dengan doa dan zikir di malam istimewa ini.",
         "bodyDiaspora": "Lapangkan hatimu dengan doa dan zikir singkat untuk malam istimewa ini."
       }

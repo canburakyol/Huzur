@@ -5903,6 +5903,7 @@
       },
       "kandil": {
         "title": "🕯️ Kandil gecesi",
+        "titleNamed": "🕯️ Bu gece {{name}}",
         "body": "Kandil gecesinde dua ve zikirle kalbini ferahlat.",
         "bodyDiaspora": "Kandil gecesi için kısa bir dua ve zikirle kalbini ferahlat."
       }
