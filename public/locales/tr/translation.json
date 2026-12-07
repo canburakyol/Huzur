@@ -542,7 +542,7 @@
       "allSurahsTitle": "114 surenin tamamı",
       "allSurahsDesc": "Kelime kelime meal ve ezber araçları bütün surelerde açılır.",
       "libraryTitle": "Kütüphanenin Pro bölümleri",
-      "libraryDesc": "Hafızlardan hatim setleri ve Pro video dersler.",
+      "libraryDesc": "Hafızlardan hatim setleri, indirip internetsiz dinleme ve Pro video dersler.",
       "reassurance": "İstediğin zaman Google Play'den iptal edebilirsin."
     },
     "yearlyFocus": "Yıllık ödersen aylığa göre daha uygun.",
@@ -5445,7 +5445,18 @@
     },
     "title": "Kütüphane",
     "videoComingSoon": "Video içerikler yakında eklenecek",
-    "youtubeChannel": "YouTube Kanalı • {{count}} Konu"
+    "youtubeChannel": "YouTube Kanalı • {{count}} Konu",
+    "reciters": {
+      "hatimSet": "Hatim Seti",
+      "offlineHint": "İndirdiğin sureler internetsiz çalar.",
+      "offlineUsed": "Kullanılan alan: {{size}}",
+      "ayahCount": "{{count}} Ayet",
+      "offlineReady": "Çevrimdışı",
+      "downloadFailed": "İndirilemedi, tekrar dene",
+      "downloading": "İndiriliyor",
+      "deleteDownload": "İndirmeyi sil",
+      "download": "İndir"
+    }
   },
   "radio": {
     "selectSurah": "Bir sure seçin"

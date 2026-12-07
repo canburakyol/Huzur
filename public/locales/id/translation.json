@@ -461,7 +461,7 @@
       "allSurahsTitle": "Semua 114 surah",
       "allSurahsDesc": "Arti kata per kata dan alat hafalan terbuka untuk setiap surah.",
       "libraryTitle": "Bagian Pro perpustakaan",
-      "libraryDesc": "Set tilawah lengkap dari qari ternama dan pelajaran video Pro.",
+      "libraryDesc": "Set tilawah lengkap dari qari ternama, bisa diunduh untuk didengar offline, dan pelajaran video Pro.",
       "reassurance": "Batalkan kapan saja di Google Play."
     },
     "yearlyFocus": "Lebih hemat daripada bayar bulanan.",
@@ -5445,7 +5445,18 @@
     },
     "title": "Perpustakaan",
     "videoComingSoon": "Konten video segera hadir",
-    "youtubeChannel": "Kanal YouTube • {{count}} topik"
+    "youtubeChannel": "Kanal YouTube • {{count}} topik",
+    "reciters": {
+      "hatimSet": "Bacaan Lengkap",
+      "offlineHint": "Surah yang kamu unduh bisa diputar tanpa internet.",
+      "offlineUsed": "Penyimpanan terpakai: {{size}}",
+      "ayahCount": "{{count}} ayat",
+      "offlineReady": "Offline",
+      "downloadFailed": "Gagal mengunduh, coba lagi",
+      "downloading": "Mengunduh",
+      "deleteDownload": "Hapus unduhan",
+      "download": "Unduh"
+    }
   },
   "radio": {
     "selectSurah": "Pilih surah"

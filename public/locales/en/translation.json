@@ -461,7 +461,7 @@
       "allSurahsTitle": "All 114 surahs",
       "allSurahsDesc": "Word-by-word meaning and memorization tools unlock for every surah.",
       "libraryTitle": "Pro library sections",
-      "libraryDesc": "Full recitation sets from renowned reciters and Pro video lessons.",
+      "libraryDesc": "Full recitation sets from renowned reciters, downloadable for offline listening, and Pro video lessons.",
       "reassurance": "Cancel anytime in Google Play."
     },
     "yearlyFocus": "Better value than paying monthly.",
@@ -5445,7 +5445,18 @@
     },
     "title": "Library",
     "videoComingSoon": "Video content is coming soon",
-    "youtubeChannel": "YouTube channel • {{count}} topics"
+    "youtubeChannel": "YouTube channel • {{count}} topics",
+    "reciters": {
+      "hatimSet": "Full Recitation",
+      "offlineHint": "Surahs you download play without internet.",
+      "offlineUsed": "Storage used: {{size}}",
+      "ayahCount": "{{count}} verses",
+      "offlineReady": "Offline",
+      "downloadFailed": "Download failed, try again",
+      "downloading": "Downloading",
+      "deleteDownload": "Delete download",
+      "download": "Download"
+    }
   },
   "radio": {
     "selectSurah": "Select a surah"

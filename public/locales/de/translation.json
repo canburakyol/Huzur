@@ -461,7 +461,7 @@
       "allSurahsTitle": "Alle 114 Suren",
       "allSurahsDesc": "Wort-für-Wort-Bedeutung und Auswendiglern-Werkzeuge für jede Sure.",
       "libraryTitle": "Pro-Bereiche der Bibliothek",
-      "libraryDesc": "Komplette Rezitationen bekannter Rezitatoren und Pro-Videolektionen.",
+      "libraryDesc": "Komplette Rezitationen bekannter Rezitatoren, zum Offline-Hören herunterladbar, und Pro-Videolektionen.",
       "reassurance": "Jederzeit bei Google Play kündbar."
     },
     "yearlyFocus": "Günstiger als monatlich zu zahlen.",
@@ -5445,7 +5445,18 @@
     },
     "title": "Bibliothek",
     "videoComingSoon": "Videoinhalte folgen in Kürze",
-    "youtubeChannel": "YouTube-Kanal • {{count}} Themen"
+    "youtubeChannel": "YouTube-Kanal • {{count}} Themen",
+    "reciters": {
+      "hatimSet": "Komplette Rezitation",
+      "offlineHint": "Heruntergeladene Suren spielen ohne Internet.",
+      "offlineUsed": "Belegter Speicher: {{size}}",
+      "ayahCount": "{{count}} Verse",
+      "offlineReady": "Offline",
+      "downloadFailed": "Download fehlgeschlagen, erneut versuchen",
+      "downloading": "Wird heruntergeladen",
+      "deleteDownload": "Download löschen",
+      "download": "Herunterladen"
+    }
   },
   "radio": {
     "selectSurah": "Sure auswählen"

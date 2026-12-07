@@ -48,7 +48,7 @@ const buildPaywallCopy = (t) => ({
     },
     {
       title: t('pro.paywall.libraryTitle', 'Kütüphanenin Pro bölümleri'),
-      description: t('pro.paywall.libraryDesc', 'Hafızlardan hatim setleri ve Pro video dersler.'),
+      description: t('pro.paywall.libraryDesc', 'Hafızlardan hatim setleri, indirip internetsiz dinleme ve Pro video dersler.'),
     },
   ],
   socialProof: t('pro.paywall.reassurance', "İstediğin zaman Google Play'den iptal edebilirsin."),
